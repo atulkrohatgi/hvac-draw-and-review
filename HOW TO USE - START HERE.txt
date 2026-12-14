@@ -1,0 +1,135 @@
+HVAC DRAW AND REVIEW - START HERE
+=================================
+
+WHAT THIS IS
+A drawing program for HVAC plans, in the style of AutoCAD. It runs on your
+own computer in your web browser. Nothing is sent over the internet.
+
+
+HOW TO START
+1. Open this folder:  Desktop > HVAC-claude > hvac-cad
+2. Double-click:      START HVAC CAD.bat
+   The first time, it installs the drawing parts automatically (about a minute).
+   A black window stays open while you work. Keep it open.
+   Your browser opens the drawing page. If it does not, go to  http://127.0.0.1:8765
+3. To stop the program, close the black window.
+
+
+THE TWO MODES (top left)
+DRAW    - create and change the drawing.
+REVIEW  - look at a drawing: measure, inspect, and add comments.
+
+
+DRAWING TOOLS (Draw mode, top toolbar)
+Pick a tool, then click on the white area.
+- Select     : click an object to select it (it turns orange).
+               Shift+click adds more. Drag on empty space to box-select.
+               Drag a selected object to move it.
+- Line       : click start, click end. Keep clicking to continue. Right-click or Esc to stop.
+- Rectangle  : click one corner, then the opposite corner.
+- Circle     : click the centre, then a point on the edge.
+- Duct       : click each bend. Double-click (or Enter) to finish.
+               Drawn as two lines, like a real duct.
+- Text       : click where the text goes, then type it.
+- Symbol     : pick a symbol in the left panel, then click to place it.
+               Press R to turn it 90 degrees.
+- Dimension  : click the first point, click the second point, move the mouse
+               to choose which side the measurement sits on, then click.
+               The length is written on the dimension line.
+
+
+EDITING TOOLS (Draw mode)
+Edit tools act on the objects you have SELECTED. Select first, then pick the tool.
+- Eraser     : click an object to delete it.
+- Trim       : click the part of a straight line you want removed. The line is cut
+               back to the lines that cross it. (Straight lines only.)
+- Move       : click a base point, then click where to move the selection.
+- Copy       : same as Move, but the original stays and a copy is placed.
+- Rotate     : click the centre, click a reference direction, then click the new
+               direction. The selection turns by that angle.
+- Mirror     : click two points that define a mirror line. A mirrored copy is made.
+               The originals stay.
+- Scale      : click the base point, then type a factor (2 = twice as big,
+               0.5 = half size).
+- Offset     : click a line or circle, then click the side for the parallel copy.
+
+Other edit keys:
+- Ctrl+A selects everything. Esc clears the selection.
+- Delete removes the selected objects.
+- Ctrl+C copies, Ctrl+V pastes (a little to the right and down).
+- + and - make the selection bigger or smaller.
+
+
+HELP WITH CLICKING
+- Snap to ends, middles, centres and crossings is on (F3 turns it off).
+  A small green box and a word such as "endpoint" show what the cursor has snapped to.
+- Ortho (F8) makes lines go straight across or straight up and down.
+- Grid snap keeps things neat. The grid size is set in the Settings tab (12 = one foot).
+- Mouse wheel zooms in and out. F fits the whole drawing on the screen.
+- Ctrl+Z undoes the last change. Ctrl+Y redoes it.
+- Press ? at any time to see the keyboard shortcuts.
+
+
+LAYERS AND SETTINGS
+- "Layer for new objects" (Layers tab) chooses the colour and layer of what you draw next
+  (supply ducts blue, return green, exhaust orange, equipment purple, controls red).
+- Tick or untick a layer under "Layers" to hide or show it.
+- Settings tab: grid size, duct width, text height, and the DWG converter path.
+
+
+REVIEWING (Review mode)
+- Inspect       : click an object to see what it is and its size.
+- Measure       : click two points. The distance shows in feet and inches.
+- Comment       : click a spot on the drawing and type your note.
+                  Comments appear in the list on the right.
+                  "Save comments (.txt)" writes the list to a text file you can send.
+
+
+SAVING
+- Save DXF : always works. Opens in AutoCAD and most other CAD programs.
+             This is your master copy. Ctrl+S does the same.
+- Save PNG : a picture of the drawing, for printing or sharing.
+- Save DWG : the AutoCAD format. It needs ONE extra free program, the
+             ODA File Converter.
+
+  To get DWG working:
+  1. Search the internet for "ODA File Converter" and install it (free, Windows).
+  2. In this program, open the Settings tab on the left and press
+     "Search automatically". If it is not found, paste the path to
+     ODAFileConverter.exe and press "Save path".
+  3. Try Save DWG again.
+
+  No ODA converter?  Save DXF, open the DXF in AutoCAD, then choose
+  File > Save As > AutoCAD Drawing (*.dwg).
+
+Files you save go to your Downloads folder.
+
+
+OPENING A DRAWING (Open... button)
+- DXF files open directly.
+- DWG files open once the ODA File Converter is set up (see above).
+- After opening, ducts and symbols become plain lines and text. You can still
+  view, measure, comment, move and edit them, but the program no longer
+  knows which lines were ducts or symbols.
+- If a file has things this program does not understand (for example blocks
+  or hatching), it opens what it can and tells you how many items it skipped.
+
+
+THINGS TO KNOW
+- All measurements are in inches.
+- Your drawing is also saved automatically in this browser, so it is still there
+  when you come back on the same computer. Save a DXF file to keep a permanent copy.
+- Not included: hatching patterns, a blocks library you can edit, arcs and
+  fillets, printing layouts, text styles, and 3D.
+- If saving fails with "file is open", close that file in AutoCAD and try again.
+
+
+FILES IN THIS FOLDER
+- START HVAC CAD.bat  : double-click to run the program.
+- server.py           : the program that makes the DXF, PNG and DWG files.
+- hvac_symbols.py     : the symbol library (38 symbols in 7 categories).
+- web\index.html      : the drawing page you use in the browser.
+- requirements.txt    : the list of helper parts the program needs.
+- settings.json       : created automatically to remember the ODA converter location.
+- old-tk-version      : the first, older version. You can delete this folder.
+- HOW TO USE - START HERE.txt : this guide.
